@@ -1,37 +1,30 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { PassportStrategy } from '@nestjs/passport';
+/* eslint-disable prettier/prettier */
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import { User } from '../../users/entities/user.entity';
-
+import { PassportStrategy } from '@nestjs/passport';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { UsersService } from '../../users/users.service';
+  
 export interface JwtPayload {
-  id: number;
-  email: string;
-  role: string;
+    sub: string;
+    email: string;
+    role: string;
 }
-
+  
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(
-    @InjectRepository(User)
-    private usersRepository: Repository<User>,
-  ) {
-    super({
-      jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      ignoreExpiration: false,
-      secretOrKey: process.env.JWT_SECRET || 'your-secret-key',
-    });
-  }
-
-  async validate(payload: JwtPayload): Promise<User> {
-    const { id } = payload;
-    const user = await this.usersRepository.findOne({ where: { id } });
-
-    if (!user) {
-      throw new UnauthorizedException('Token not valid');
+    constructor(private usersService: UsersService) {
+      super({
+        jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
+        ignoreExpiration: false,
+        secretOrKey: process.env.JWT_SECRET || 'your-secret-key',
+      });
     }
-
-    return user;
-  }
+  
+    async validate(payload: JwtPayload) {
+      const user = await this.usersService.getById(parseInt(payload.sub));
+      if (!user) {
+        throw new UnauthorizedException('User not found');
+      }
+      return user;
+    }
 }

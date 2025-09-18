@@ -1,10 +1,11 @@
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
-
-export class LoginDto {
-  @IsEmail()
-  email: string;
-
-  @IsNotEmpty()
-  @IsString()
-  password: string;
-}
+/* eslint-disable prettier/prettier */
+import { IsEmail, IsString, MinLength } from 'class-validator';
+  
+  export class LoginDto {
+    @IsEmail()
+    email: string;
+  
+    @IsString()
+    @MinLength(6)
+    password: string;
+  }

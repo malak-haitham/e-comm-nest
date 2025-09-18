@@ -1,20 +1,20 @@
-import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator';
-import { UserRole } from '../../users/entities/user.entity';
-
-export class RegisterDto {
-  @IsNotEmpty()
-  @IsString()
-  name: string;
-
-  @IsEmail()
-  email: string;
-
-  @IsNotEmpty()
-  @IsString()
-  @MinLength(6)
-  password: string;
-
-  @IsOptional()
-  @IsEnum(UserRole)
-  role?: UserRole = UserRole.CUSTOMER;
-}
+/* eslint-disable prettier/prettier */
+import { IsEmail, IsString, MinLength, IsEnum, IsOptional } from 'class-validator';
+  import { UserRole } from '../../users/entities/user.entity';
+  
+  export class RegisterDto {
+    @IsEmail()
+    email: string;
+  
+    @IsString()
+    @MinLength(2)
+    name: string;
+  
+    @IsString()
+    @MinLength(6)
+    password: string;
+  
+    @IsEnum(UserRole)
+    @IsOptional()
+    role?: UserRole = UserRole.CUSTOMER;
+  }

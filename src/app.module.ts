@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module';
@@ -15,14 +16,16 @@ import { AuthModule } from './auth/auth.module';
       host: 'localhost',
       port: 5432,
       username: 'postgres',
-      password: 'Admin',
-      database: 'e-com-nestJS',
+      password: '121212!@',
+      database: 'e-commerce-nest',
       autoLoadEntities: true,
       synchronize: true, 
+      dropSchema: true,
+
     }),
     UsersModule,
     ProductModule,
-  ProductImagesModule,
+    ProductImagesModule,
     CategoryModule,
     AuthModule
   ],

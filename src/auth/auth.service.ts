@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { 
   Injectable, 
   UnauthorizedException, 
@@ -82,7 +83,8 @@ export class AuthService {
         access_token,
       };
     }
- async changePassword(userId: number, changePasswordDto: ChangePasswordDto): Promise<{ message: string }> {
+
+    async changePassword(userId: number, changePasswordDto: ChangePasswordDto): Promise<{ message: string }> {
         const { currentPassword, newPassword } = changePasswordDto;
     
         // Find user
@@ -105,22 +107,4 @@ export class AuthService {
     
         return { message: 'Password changed successfully' };
       }
-  async validateUser(payload: JwtPayload): Promise<User> {
-    const user = await this.usersService.findOne(payload.id );
-    if (!user) {
-      throw new UnauthorizedException('User not found');
-    }
-    return user;
   }
-
-  async getUserProfile(userId: number): Promise<User> {
-    const user = await this.usersService.getById(userId);
-    if (!user) {
-      throw new BadRequestException('User not found');
-    }
-    
-    // Remove password from response
-    const { password: _, ...userResponse } = user;
-    return userResponse as User;
-  }
-}

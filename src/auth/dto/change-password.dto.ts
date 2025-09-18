@@ -1,12 +1,12 @@
-import { IsNotEmpty, IsString, MinLength } from 'class-validator';
-
-export class ChangePasswordDto {
-  @IsNotEmpty()
-  @IsString()
-  currentPassword: string;
-
-  @IsNotEmpty()
-  @IsString()
-  @MinLength(6)
-  newPassword: string;
-}
+/* eslint-disable prettier/prettier */
+import { IsString, MinLength } from 'class-validator';
+  
+  export class ChangePasswordDto {
+    @IsString()
+    @MinLength(6)
+    currentPassword: string;
+  
+    @IsString()
+    @MinLength(6)
+    newPassword: string;
+  }

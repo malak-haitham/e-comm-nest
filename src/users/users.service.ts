@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -46,60 +47,42 @@ export class UsersService {
             count,
         };
     }
-    async findOne(id: number): Promise<User> {
-        const user = await this.userRepository.findOne({
+    async findOne(id: number): Promise<User | null> {
+        return this.userRepository.findOne({
             where: { id: id },
         });
-
-        if (!user) {
-            throw new NotFoundException('User not found');
-        }
-
-        return user;
     }
 
     async findByEmail(email: string): Promise<User | null> {
         return this.userRepository.findOne({
-            where: { email },
+             where: { email },
         });
     }
 
-    async getById(id: number): Promise<User> {
+    async getById(id: number): Promise<User | null> {
         return this.findOne(id);
     }
 
-    async updatePassword(id: number, hashedPassword: string): Promise<void> {
+    async updatePassword(id: number, hashedPassword: string): Promise<void > {
         const user = await this.findOne(id);
-        user.password = hashedPassword;
-        await this.userRepository.save(user);
-    }
-    async update(id: number, updateData: UpdateUserDto): Promise<User> {
-        const user = await this.findOne(id);
-
         if (!user) {
             throw new NotFoundException(`User with id ${id} not found`);
         }
-
-        const { email, name } = updateData;
-
-        if (email && email !== user.email) {
-            const existingUser = await this.userRepository.findOne({
-                where: { email },
-            });
-            if (existingUser) {
-                throw new ConflictException('Email already exists');
-            }
-        }
-
-        if (name !== undefined) user.name = name;
-        if (email !== undefined) user.email = email;
-
-        return this.userRepository.save(user);
+        user.password = hashedPassword;
+        await this.userRepository.save(user);
     }
+    
+    async update(id: number, updateData: UpdateUserDto): Promise<User|null> {
+        return this.findOne(id);
+    }
+
     async remove(id: number): Promise<{ message: string }> {
 
         const user = await this.findOne(id);
+        if (!user) {
+            throw new NotFoundException(`User with id ${id} not found`);
+        }
         await this.userRepository.remove(user);
-        return { message: 'User deleted successfully' };
+        return { message: 'User deleted successfully'};
     }
 }
